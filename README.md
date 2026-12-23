@@ -11,6 +11,12 @@ A lightweight native macOS menu bar app that checks free disk space every 15 min
 - **Signing / Notarization**: Apple `Notarized Developer ID` (`Developer ID Application: Dawon Lee (2Z444T324B)`)
 
 ## Install
+### Option 1: Homebrew (Recommended)
+```bash
+brew install --cask whereisdw/dawonax/dawonax
+```
+
+### Option 2: Direct DMG
 1. Download `DawonAX-1.0.3-macOS.dmg` from the [v1.0.3 release](https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.3).
 2. Open the DMG and drag `DawonAX.app` to `Applications`.
 3. Launch DawonAX to view current free storage, choose an alert threshold (`15GB` / `30GB` / `50GB`), and track daily storage changes locally.
@@ -35,6 +41,12 @@ shasum -a 256 DawonAX-1.0.3-macOS.dmg
 15분마다 맥의 여유 저장공간을 확인해 설정한 기준 아래로 내려가면 알려 주고, 최대 365일 일별 저장공간 추이를 로컬에 기록하는 macOS 네이티브 앱입니다.
 
 ### 설치 방법
+#### Homebrew로 한 줄 설치
+```bash
+brew install --cask whereisdw/dawonax/dawonax
+```
+
+#### DMG 직접 설치
 1. [v1.0.3 릴리스](https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.3)에서 `DawonAX-1.0.3-macOS.dmg`를 내려받습니다.
 2. DMG를 열고 `DawonAX.app`을 `응용 프로그램(Applications)` 폴더로 끌어다 놓습니다.
 3. 앱을 실행하면 현재 저장공간 여유를 자동으로 확인하며, 알림 기준(`15GB` / `30GB` / `50GB`)과 일별 저장공간 추이를 바로 확인할 수 있습니다.
