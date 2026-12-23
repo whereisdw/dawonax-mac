@@ -3,6 +3,7 @@
 A lightweight native macOS menu bar app that checks free disk space every 15 minutes, alerts you before storage drops below your threshold (`15GB` / `30GB` / `50GB`), and keeps up to 365 days of local daily storage trends.
 
 ## Latest Release
+- **Website**: [https://whereisdw.github.io/dawonax-mac/](https://whereisdw.github.io/dawonax-mac/)
 - **Version**: `v1.0.3` (Build 12)
 - **Release Page**: [View v1.0.3 Release](https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.3)
 - **Installer**: `DawonAX-1.0.3-macOS.dmg` ([Direct Download](https://github.com/whereisdw/dawonax-mac/releases/download/v1.0.3/DawonAX-1.0.3-macOS.dmg))
