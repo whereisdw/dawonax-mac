@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DawonAX for macOS — 15-Minute Disk Space Monitor &amp; 365-Day Storage Trend</title>
+  <meta name="description" content="Lightweight Apple-notarized macOS menu bar app for Apple Silicon. Checks free disk space every 15 minutes, alerts at 15GB/30GB/50GB thresholds, and keeps 365 days of local daily storage trends.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DawonAX for macOS — Disk Space Monitor &amp; 365-Day Trend">
+  <meta property="og:description" content="Free native macOS menu bar app (Apple Silicon, Notarized Developer ID). 15-minute disk space checks, custom 15GB/30GB/50GB alerts, and 365-day local storage history.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DawonAX for macOS (v1.0.3)">
+  <meta name="twitter:description" content="15-minute background disk space monitor, 15GB/30GB/50GB low-storage alerts, and 365-day local daily trend for Apple Silicon Macs.">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0a66ff;
+      --accent-hover: #0052d9;
+      --code-bg: #f3f4f6;
+      --badge-bg: #eef4ff;
+      --badge-text: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #243044;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --code-bg: #0f1623;
+        --badge-bg: #172554;
+        --badge-text: #93c5fd;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+    ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      margin: 10px 0 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--muted); }
+    [data-lang="ko"] { display: none; }
+    body.ko [data-lang="en"] { display: none; }
+    body.ko [data-lang="ko"] { display: block; }
+    body.ko .inline-en { display: none; }
+    body:not(.ko) .inline-ko { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">DawonAX for macOS</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-en" class="active" type="button" onclick="setLang('en')">English</button>
+        <button id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">v1.0.3 (Build 12) · Apple Notarized Developer ID · Free</span>
+        <div data-lang="en">
+          <h1>Catch low Mac disk space before builds and downloads fail.</h1>
+          <p class="lead">DawonAX is a lightweight native macOS menu bar app that checks free storage every 15 minutes, alerts you at your chosen threshold (15GB / 30GB / 50GB), and keeps up to 365 days of local daily storage trends.</p>
+        </div>
+        <div data-lang="ko">
+          <h1>맥 저장공간 부족을 빌드나 작업이 멈추기 전에 미리 알려 줍니다.</h1>
+          <p class="lead">DawonAX는 15분마다 맥의 여유 저장공간을 확인해 설정한 기준(15GB / 30GB / 50GB) 아래로 내려가면 알려 주고, 최대 365일 일별 저장공간 추이를 로컬에 기록하는 macOS 네이티브 메뉴 막대 앱입니다.</p>
+        </div>
+        <div class="actions">
+          <a class="btn-primary" href="https://github.com/whereisdw/dawonax-mac/releases/download/v1.0.3/DawonAX-1.0.3-macOS.dmg">
+            <span class="inline-en">Download DMG (v1.0.3 · Apple Silicon)</span>
+            <span class="inline-ko">DMG 내려받기 (v1.0.3 · Apple Silicon)</span>
+          </a>
+          <a class="btn-secondary" href="https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.3">
+            <span class="inline-en">Release Notes on GitHub</span>
+            <span class="inline-ko">GitHub 릴리스 노트</span>
+          </a>
+        </div>
+        <p class="meta-line">
+          <span class="inline-en">macOS 14 (Sonoma) or later · Apple Silicon (arm64) only · No account · 100% local history</span>
+          <span class="inline-ko">macOS 14 (Sonoma) 이상 · Apple Silicon (arm64) 전용 · 계정 불필요 · 100% 로컬 기록</span>
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div data-lang="en">
+            <h2>15-Minute Background Checks</h2>
+            <p>Runs quietly in your menu bar and measures real available disk space automatically without manual scans.</p>
+          </div>
+          <div data-lang="ko">
+            <h2>15분 주기 자동 점검</h2>
+            <p>메뉴 막대에 조용히 상주하며 수동 검사 없이 실제 여유 저장공간을 15분마다 자동으로 확인합니다.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div data-lang="en">
+            <h2>15GB / 30GB / 50GB Alerts</h2>
+            <p>Pick the headroom you need and receive a native macOS notification as soon as free storage drops below your threshold.</p>
+          </div>
+          <div data-lang="ko">
+            <h2>15GB / 30GB / 50GB 맞춤 알림</h2>
+            <p>원하는 여유 기준을 고르면 저장공간이 기준 아래로 내려갈 때 즉시 macOS 알림으로 알려 줍니다.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div data-lang="en">
+            <h2>365-Day Local Storage Trend</h2>
+            <p>Tracks daily storage history on-device with 7-day and 30-day change summaries so you can spot silent disk bloat.</p>
+          </div>
+          <div data-lang="ko">
+            <h2>365일 로컬 저장공간 추이</h2>
+            <p>최대 365일 일별 변화와 최근 7일·30일 요약을 내 맥 안에만 기록해 용량이 서서히 줄어드는 흐름을 파악합니다.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div data-lang="en">
+          <h2>Install &amp; Verify SHA-256</h2>
+          <ol>
+            <li>Download <code>DawonAX-1.0.3-macOS.dmg</code> using the button above.</li>
+            <li>Open the DMG and drag <code>DawonAX.app</code> into <code>Applications</code>.</li>
+            <li>Launch DawonAX from Applications and choose your alert threshold (<code>15GB</code> / <code>30GB</code> / <code>50GB</code>).</li>
+          </ol>
+          <pre><code>shasum -a 256 DawonAX-1.0.3-macOS.dmg
+# Expected:
+# 72ff980b79d5cfd374b3876e376d6e5bcc52af46958acd62e18b0a927f40aaa6  DawonAX-1.0.3-macOS.dmg</code></pre>
+          <p class="note">Signed and notarized by Apple (<code>Developer ID Application: Dawon Lee (2Z444T324B)</code>). Free standalone build focuses on disk monitoring; remote phone approvals are part of Lidnight Pro.</p>
+        </div>
+        <div data-lang="ko">
+          <h2>설치 및 SHA-256 무결성 검증</h2>
+          <ol>
+            <li>위 버튼에서 <code>DawonAX-1.0.3-macOS.dmg</code>를 내려받습니다.</li>
+            <li>DMG를 열고 <code>DawonAX.app</code>을 <code>응용 프로그램(Applications)</code> 폴더로 끌어다 놓습니다.</li>
+            <li>앱을 실행해 현재 여유 공간과 알림 기준(<code>15GB</code> / <code>30GB</code> / <code>50GB</code>)을 확인합니다.</li>
+          </ol>
+          <pre><code>shasum -a 256 DawonAX-1.0.3-macOS.dmg
+# 검증값:
+# 72ff980b79d5cfd374b3876e376d6e5bcc52af46958acd62e18b0a927f40aaa6  DawonAX-1.0.3-macOS.dmg</code></pre>
+          <p class="note">Apple 공증 완료 (<code>Developer ID Application: Dawon Lee (2Z444T324B)</code>). 무료 단독 앱은 저장공간 모니터링과 추이에 집중하며, 원격 폰 승인 기능은 Lidnight Pro에 포함됩니다.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>DawonAX for macOS · v1.0.3</span>
+      <span>
+        <a href="https://github.com/whereisdw/dawonax-mac">GitHub</a> ·
+        <a href="https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.3">v1.0.3 Release</a> ·
+        <a href="./llms.txt">llms.txt</a>
+      </span>
+    </footer>
+  </div>
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ko', lang === 'ko');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+    }
+    if (navigator.language && navigator.language.toLowerCase().startsWith('ko')) {
+      setLang('ko');
+    }
+  </script>
+</body>
+</html>
