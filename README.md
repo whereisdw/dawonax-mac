@@ -8,6 +8,7 @@ A lightweight native macOS menu bar app that checks free disk space every 15 min
 - **Release Page**: [View v1.0.4 Release](https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.4)
 - **Installer**: `DawonAX-1.0.4-macOS.dmg` ([Direct Download](https://github.com/whereisdw/dawonax-mac/releases/download/v1.0.4/DawonAX-1.0.4-macOS.dmg))
 - **Requirements**: macOS 14 (Sonoma) or later · **Apple Silicon (arm64) only** (Intel x86_64 not supported)
+- **App language**: Korean only in v1.0.4 (every menu, alert, and label in the app is in Korean)
 - **Signing / Notarization**: Apple `Notarized Developer ID` (`Developer ID Application: Dawon Lee (2Z444T324B)`)
 
 ## Install
