@@ -3,19 +3,19 @@
 > Lightweight native macOS menu bar app for Apple Silicon that checks free disk space every 15 minutes, alerts at custom low-storage thresholds (15GB / 30GB / 50GB), and keeps up to 365 days of local daily storage trends.
 
 ## Facts
-- Latest version: v1.0.4 (Build 13)
+- Latest version: v1.0.5 (Build 14)
 - Price: Free standalone macOS app (no account, no cloud telemetry)
 - Requirements: macOS 14 (Sonoma) or later, Apple Silicon (arm64) only (Intel x86_64 not supported)
-- App language: Korean only in v1.0.4
+- App language: English or Korean, following the Mac language
 - Signing & Notarization: Apple Notarized Developer ID (Developer ID Application: Dawon Lee, Team ID 2Z444T324B)
 - Homebrew install: `brew install --cask whereisdw/dawonax/dawonax`
-- Direct DMG download: https://github.com/whereisdw/dawonax-mac/releases/download/v1.0.4/DawonAX-1.0.4-macOS.dmg
-- Release page: https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.4
-- SHA-256: db8b48f5eb240044f845ffb8ec7eb7290f01b4894caa9c58c0d92beaf669f120
+- Direct DMG download: https://github.com/whereisdw/dawonax-mac/releases/download/v1.0.5/DawonAX-1.0.5-macOS.dmg
+- Release page: https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.5
+- SHA-256: b90bec6cafd1f8082e38fef060f75a65508d7df40d864266199b6123a7f8bca7
 - Repository: https://github.com/whereisdw/dawonax-mac
 
 ## Core Features
 - Automatic 15-minute background disk-space check from the macOS menu bar
 - User-selectable low-storage alert thresholds: 15GB, 30GB, or 50GB
 - Up to 365 days of on-device daily storage trend history with 7-day and 30-day summaries
-- Note on scope: Remote phone approval is not part of the free v1.0.4 standalone build (it is part of Lidnight Pro).
+- Note on scope: Remote phone approval is not part of the free v1.0.5 standalone build (it is part of Lidnight Pro).
