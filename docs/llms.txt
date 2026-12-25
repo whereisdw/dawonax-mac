@@ -18,4 +18,4 @@
 - Automatic 15-minute background disk-space check from the macOS menu bar
 - User-selectable low-storage alert thresholds: 15GB, 30GB, or 50GB
 - Up to 365 days of on-device daily storage trend history with 7-day and 30-day summaries
-- Note on scope: Remote phone approval is not part of the free v1.0.5 standalone build (it is part of Lidnight Pro).
+- Note on scope: Remote phone approval is not part of the free v1.0.5 standalone build (it is part of [Lidnight Pro](https://lidnight.app/?from=dawonax)).

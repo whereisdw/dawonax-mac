@@ -37,7 +37,7 @@ shasum -a 256 DawonAX-1.0.5-macOS.dmg
 - Background disk-space checks every 15 minutes from the menu bar
 - User-selectable low-storage alert thresholds (`15GB` / `30GB` / `50GB`) with macOS notifications
 - Up to 365 days of local daily storage trend history with 7-day and 30-day summaries
-- **Removed from the free standalone app since v1.0.2**: Phone pairing, advanced permission settings, AI model settings, and emergency stop controls are not included in the free `v1.0.5` standalone build (remote phone approval is part of Lidnight Pro).
+- **Removed from the free standalone app since v1.0.2**: Phone pairing, advanced permission settings, AI model settings, and emergency stop controls are not included in the free `v1.0.5` standalone build (remote phone approval is part of [Lidnight Pro](https://lidnight.app/?from=dawonax)).
 
 ---
 
@@ -63,4 +63,4 @@ brew install --cask whereisdw/dawonax/dawonax
 - 15분 주기 백그라운드 저장공간 자동 점검 및 메뉴 막대 상주
 - 사용자 선택 알림 기준 (`15GB` / `30GB` / `50GB`) 및 macOS 부족 경고 알림
 - 최대 365일 로컬 일별 저장공간 추이 기록 및 최근 7일·30일 변화 요약
-- **v1.0.2 대비 제외된 항목**: 이전 판(`v1.0.2`)에 표시되던 폰 연결, 고급 권한 설정, AI 모델 설정, 긴급 정지는 `v1.0.5` 무료 단독 앱에서 제외했습니다(폰 승인은 Lidnight Pro 기능).
+- **v1.0.2 대비 제외된 항목**: 이전 판(`v1.0.2`)에 표시되던 폰 연결, 고급 권한 설정, AI 모델 설정, 긴급 정지는 `v1.0.5` 무료 단독 앱에서 제외했습니다(폰 승인은 [Lidnight Pro](https://lidnight.app/?from=dawonax) 기능).
