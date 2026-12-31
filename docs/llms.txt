@@ -3,7 +3,7 @@
 > Lightweight native macOS menu bar app for Apple Silicon that checks free disk space every 15 minutes, alerts at custom low-storage thresholds (15GB / 30GB / 50GB), and keeps up to 365 days of local daily storage trends.
 
 ## Facts
-- Latest version: 1.0.10 (Build 24)
+- Latest version: 1.0.10 (Build 29)
 - Price: Free standalone macOS app (no account, no cloud telemetry)
 - Requirements: macOS 14 (Sonoma) or later, Apple Silicon (arm64) only (Intel x86_64 not supported)
 - App language: English or Korean, following the Mac language

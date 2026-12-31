@@ -4,7 +4,7 @@ A lightweight native macOS menu bar app that checks free disk space every 15 min
 
 ## Latest Release
 - **Website**: [https://whereisdw.github.io/dawonax-mac/](https://whereisdw.github.io/dawonax-mac/)
-- **Version**: `v1.0.10` (Build 24)
+- **Version**: `v1.0.10` (Build 29)
 - **Release Page**: [View v1.0.10 Release](https://github.com/whereisdw/dawonax-mac/releases/tag/v1.0.10)
 - **Installer**: `DawonAX-1.0.10-macOS.dmg` ([Direct Download](https://github.com/whereisdw/dawonax-mac/releases/download/v1.0.10/DawonAX-1.0.10-macOS.dmg))
 - **Requirements**: macOS 14 (Sonoma) or later · **Apple Silicon (arm64) only** (Intel x86_64 not supported)
@@ -30,9 +30,10 @@ shasum -a 256 DawonAX-1.0.10-macOS.dmg
 - Checksum file: `DawonAX-1.0.10-macOS.dmg.sha256`
 
 ## What's New in v1.0.10
-- Daily storage trend card now includes Today at the top so daily deltas match the header total exactly.
-- MacBook Lidnight Pro banner automatically reflects the New Year promotional pricing (2027-01-01 09:00 – 2027-01-16 17:00 KST) and returns to regular pricing afterward.
-- Clarified Korean KRW reference guidance (card FX conversion) and kept companion status messaging concise and accurate.
+- The daily storage trend card now shows only the date, free space, and day-over-day change (relative bars and the 2-day summary were removed).
+- Removed duplicate text from the check time and storage notices.
+- Check times and day boundaries now follow your Mac's local time zone.
+- During the New Year sale (2027-01-01 09:00 – 01-16 17:00 KST), the Lidnight Pro price on the MacBook banner switches to the sale price and returns to the regular price afterward.
 
 ## Key Features & Changes Since v1.0.2
 - Background disk-space checks every 15 minutes from the menu bar
@@ -57,10 +58,11 @@ brew install --cask whereisdw/dawonax/dawonax
 2. DMG를 열고 `DawonAX.app`을 `응용 프로그램(Applications)` 폴더로 끌어다 놓습니다.
 3. 앱을 실행하면 현재 저장공간 여유를 자동으로 확인하며, 알림 기준(`15GB` / `30GB` / `50GB`)과 일별 저장공간 추이를 바로 확인할 수 있습니다.
 
-### v1.0.9에서 달라진 점
-- 일별 저장공간 추이 카드 맨 위에 '오늘' 행을 포함해 헤더 총합과 막대 증감 합계가 정확히 일치하도록 개선했습니다.
-- MacBook Lidnight Pro 배너가 새해 할인 기간(2027-01-01 09:00 ~ 01-16 17:00 KST)에 맞춰 할인가를 자동 표시하고 종료 후 정가로 돌아갑니다.
-- 한국어 원화 참고 표기에 카드사 환산 안내를 더하고 연결 상태 안내를 간결하게 정리했습니다.
+### v1.0.10에서 달라진 점
+- 일별 저장공간 추이 카드는 날짜, 여유 공간, 전일 대비 증감만 보여 줍니다(상대 막대와 2일 요약은 뺐습니다).
+- 점검 시각과 저장공간 안내에 겹치던 문구를 뺐습니다.
+- 점검 시각과 날짜 경계가 사용자 맥의 현지 시간대를 따릅니다.
+- 새해 할인 기간(2027-01-01 09:00 ~ 01-16 17:00 KST)에는 MacBook 배너의 Lidnight Pro 가격이 할인가로 바뀌고, 기간이 끝나면 정가로 돌아옵니다.
 
 ### 주요 기능 및 v1.0.2 대비 변경 안내
 - 15분 주기 백그라운드 저장공간 자동 점검 및 메뉴 막대 상주
