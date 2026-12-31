@@ -238,6 +238,10 @@
       margin: 0 0 12px;
       font-size: 1.15rem;
     }
+    .section h3 {
+      margin: 16px 0 8px;
+      font-size: 0.96rem;
+    }
     ol {
       margin: 0;
       padding-left: 20px;
@@ -254,6 +258,11 @@
       overflow-x: auto;
       font-size: 0.84rem;
       margin: 10px 0 0;
+    }
+    pre.sha {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: normal;
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -276,6 +285,10 @@
     footer a { color: var(--muted); }
     .note a { color: var(--muted); }
     [data-lang="ko"] { display: none; }
+    [data-lang="ko"], .inline-ko {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
     body.ko [data-lang="en"] { display: none; }
     body.ko [data-lang="ko"] { display: block; }
     body.ko .inline-en { display: none; }
@@ -294,7 +307,10 @@
 
     <main>
       <section class="hero">
-        <span class="badge">v1.0.10 (Build 29) · Apple Notarized Developer ID · Free</span>
+        <span class="badge">
+          <span class="inline-en">v1.0.10 (Build 29) · Apple Notarized Developer ID · Free</span>
+          <span class="inline-ko">v1.0.10 (Build 29) · Apple 공증 · 무료</span>
+        </span>
         <div data-lang="en">
           <h1>Catch low Mac disk space before builds and downloads fail.</h1>
           <p class="lead">DawonAX is a lightweight native macOS menu bar app that checks free storage every 15 minutes, alerts you at your chosen threshold (15GB / 30GB / 50GB), and keeps up to 365 days of local daily storage trends.</p>
@@ -315,7 +331,7 @@
         </div>
         <p class="meta-line">
           <span class="inline-en">macOS 14 (Sonoma) or later · Apple Silicon (arm64) only · English and Korean · No account · 100% local history</span>
-          <span class="inline-ko">macOS 14 (Sonoma) 이상 · Apple Silicon (arm64) 전용 · 계정 불필요 · 100% 로컬 기록</span>
+          <span class="inline-ko">macOS 14 (Sonoma) 이상 · Apple Silicon (arm64) 전용 · 한국어·영어 지원 · 계정 불필요 · 100% 로컬 기록</span>
         </p>
       </section>
 
@@ -374,26 +390,32 @@
       <section class="section">
         <div data-lang="en">
           <h2>Install &amp; Verify SHA-256</h2>
+          <h3>Option 1: Homebrew (Recommended)</h3>
           <pre><code>brew install --cask whereisdw/dawonax/dawonax</code></pre>
+          <h3>Option 2: Direct DMG</h3>
           <ol>
             <li>Download <code>DawonAX-1.0.10-macOS.dmg</code> using the button above.</li>
             <li>Open the DMG and drag <code>DawonAX.app</code> into <code>Applications</code>.</li>
             <li>Launch DawonAX from Applications and choose your alert threshold (<code>15GB</code> / <code>30GB</code> / <code>50GB</code>).</li>
           </ol>
-          <pre><code>shasum -a 256 DawonAX-1.0.10-macOS.dmg
+          <h3>Verify Integrity (SHA-256)</h3>
+          <pre class="sha"><code>shasum -a 256 DawonAX-1.0.10-macOS.dmg
 # Expected:
 # dd5f3a482dee40c6a77b4ee6e5eccd7ed198922c7dde933acc3b41eb768f2916  DawonAX-1.0.10-macOS.dmg</code></pre>
           <p class="note">Signed and notarized by Apple (<code>Developer ID Application: Dawon Lee (2Z444T324B)</code>). Free standalone build focuses on disk monitoring; remote phone approvals are part of <a href="https://lidnight.app/?from=dawonax">Lidnight Pro</a>.</p>
         </div>
         <div data-lang="ko">
           <h2>설치 및 SHA-256 무결성 검증</h2>
+          <h3>방법 1: Homebrew로 한 줄 설치 (권장)</h3>
           <pre><code>brew install --cask whereisdw/dawonax/dawonax</code></pre>
+          <h3>방법 2: DMG 직접 설치</h3>
           <ol>
             <li>위 버튼에서 <code>DawonAX-1.0.10-macOS.dmg</code>를 내려받습니다.</li>
             <li>DMG를 열고 <code>DawonAX.app</code>을 <code>응용 프로그램(Applications)</code> 폴더로 끌어다 놓습니다.</li>
             <li>앱을 실행해 현재 여유 공간과 알림 기준(<code>15GB</code> / <code>30GB</code> / <code>50GB</code>)을 확인합니다.</li>
           </ol>
-          <pre><code>shasum -a 256 DawonAX-1.0.10-macOS.dmg
+          <h3>SHA-256 무결성 검증</h3>
+          <pre class="sha"><code>shasum -a 256 DawonAX-1.0.10-macOS.dmg
 # 검증값:
 # dd5f3a482dee40c6a77b4ee6e5eccd7ed198922c7dde933acc3b41eb768f2916  DawonAX-1.0.10-macOS.dmg</code></pre>
           <p class="note">Apple 공증 완료 (<code>Developer ID Application: Dawon Lee (2Z444T324B)</code>). 무료 단독 앱은 저장공간 모니터링과 추이에 집중하며, 원격 폰 승인 기능은 <a href="https://lidnight.app/?from=dawonax">Lidnight Pro</a>에 포함됩니다.</p>
